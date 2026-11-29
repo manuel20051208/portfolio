@@ -1,12 +1,6 @@
 # Portfolio
 
-Personal site of **Manuel Ramos Romero**, Java backend developer.
-
-- Typing terminal that replays my real deploy pipeline
-- Interactive "How I ship" pipeline (test → image → deploy → live)
-- Real code excerpts from my repositories, with a tiny monochrome highlighter (no dependencies)
-- English / Spanish toggle, remembers your choice
-- Respects `prefers-reduced-motion`
+Personal site of **Manuel Ramos Romero**, Java backend developer. Terminal-style, short and to the point, with an animated developer typing in the hero.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · plain CSS · deployed on Vercel.
 
@@ -15,4 +9,4 @@ npm install
 npm run dev    # http://localhost:3000
 ```
 
-Content and copy live in `lib/content.ts`.
+All content lives in `lib/content.ts`. The typing character is `components/Typist.tsx` (SVG + CSS).

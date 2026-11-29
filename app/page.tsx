@@ -1,5 +1,5 @@
-import Portfolio from "@/components/Portfolio";
+import Profile from "@/components/Profile";
 
 export default function Page() {
-  return <Portfolio />;
+  return <Profile />;
 }
