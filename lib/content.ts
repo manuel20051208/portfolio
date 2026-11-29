@@ -13,9 +13,8 @@ export const CONTACT = {
 };
 
 export const STACK: [string, string][] = [
-  ["java", "Java"], ["spring", "Spring Boot"], ["hibernate", "JPA"], ["postgres", "PostgreSQL"],
-  ["docker", "Docker"], ["aws", "AWS EC2"], ["githubactions", "GitHub Actions"], ["nginx", "Nginx"],
-  ["linux", "Linux"], ["git", "Git"], ["nextjs", "Next.js"], ["react", "React"], ["ts", "TypeScript"],
+  ["java", "Java"], ["spring", "Spring Boot"], ["postgres", "PostgreSQL"], ["docker", "Docker"],
+  ["aws", "AWS"], ["githubactions", "GitHub Actions"], ["nextjs", "Next.js"], ["ts", "TypeScript"],
 ];
 
 export type Project = {
@@ -32,11 +31,11 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "habita",
-    name: "habita",
-    what: { en: "Residential complex management", es: "Gestión de conjuntos residenciales" },
+    name: "Habita",
+    what: { en: "residential complex management", es: "gestión de conjuntos residenciales" },
     points: {
-      en: ["Wompi payments verified by signed webhook", "JWT with rotating refresh tokens", "Docker on AWS EC2 · CI/CD with rollback"],
-      es: ["Pagos Wompi verificados con webhook firmado", "JWT con refresh tokens rotativos", "Docker en AWS EC2 · CI/CD con rollback"],
+      en: ["Wompi payments verified by signed webhook", "JWT", "Docker on AWS EC2"],
+      es: ["Pagos Wompi verificados con webhook firmado", "JWT", "Docker en AWS EC2"],
     },
     tags: "Spring Boot · PostgreSQL · Next.js",
     demo: "https://my-project-sable-nine.vercel.app",
@@ -45,11 +44,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "biz-admin",
-    name: "biz-admin",
-    what: { en: "Multi-vendor e-commerce", es: "E-commerce multivendedor" },
+    name: "Biz Admin",
+    what: { en: "multi-vendor e-commerce", es: "e-commerce multivendedor" },
     points: {
-      en: ["Row locks: no coupon or item sold twice", "Materialized-view dashboard · Caffeine cache", "PDF & Excel sales reports"],
-      es: ["Bloqueo por fila: nada se vende dos veces", "Dashboard con vistas materializadas · caché Caffeine", "Reportes de ventas en PDF y Excel"],
+      en: ["Row-level locks", "Materialized-view dashboard", "PDF and Excel reports"],
+      es: ["Bloqueo por fila", "Dashboard con vistas materializadas", "Reportes en PDF y Excel"],
     },
     tags: "Spring Boot · PostgreSQL · Next.js",
     demo: "https://application-biz-admin.vercel.app/login",
@@ -60,33 +59,31 @@ export const PROJECTS: Project[] = [
 
 export const COPY = {
   en: {
-    role: "Java backend developer",
-    loc: "Barranquilla, CO",
-    status: "open to work",
-    mode: "remote / hybrid",
-    tagline: "I build tested Java APIs and ship them to production.",
-    demo: "demo",
-    code: "code",
-    front: "front",
-    pipeline: ["tests", "57 passed", "docker image", "ghcr", "deploy", "aws ec2", "live", "https"],
-    pipeNote: "every push to main · if a test fails, nothing ships",
-    copy: "copy",
-    copied: "copied",
-    built: "built with Next.js · deployed on Vercel",
+    eyebrow: "Java backend developer  /  Barranquilla, CO",
+    status: "Open to work",
+    tagline: "I build tested APIs and take them all the way to production.",
+    stack: "Stack",
+    projects: "Projects",
+    contact: "Contact",
+    demo: "Demo",
+    back: "Backend",
+    front: "Frontend",
+    copy: "Copy email",
+    copied: "Copied",
+    built: "Built with Next.js",
   },
   es: {
-    role: "Desarrollador backend Java",
-    loc: "Barranquilla, CO",
-    status: "disponible",
-    mode: "remoto / híbrido",
-    tagline: "Construyo APIs en Java probadas y las llevo a producción.",
-    demo: "demo",
-    code: "código",
-    front: "front",
-    pipeline: ["tests", "57 ok", "imagen docker", "ghcr", "deploy", "aws ec2", "en vivo", "https"],
-    pipeNote: "cada push a main · si un test falla, no sale nada",
-    copy: "copiar",
-    copied: "copiado",
-    built: "hecho con Next.js · desplegado en Vercel",
+    eyebrow: "Desarrollador backend Java  /  Barranquilla, CO",
+    status: "Disponible",
+    tagline: "Construyo APIs probadas y las llevo hasta producción.",
+    stack: "Stack",
+    projects: "Proyectos",
+    contact: "Contacto",
+    demo: "Demo",
+    back: "Backend",
+    front: "Frontend",
+    copy: "Copiar correo",
+    copied: "Copiado",
+    built: "Hecho con Next.js",
   },
 } satisfies Record<Lang, unknown>;

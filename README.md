@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site of **Manuel Ramos Romero**, Java backend developer. Terminal-style, short and to the point, with an animated developer typing in the hero.
+Personal site of **Manuel Ramos Romero**, Java backend developer. Minimal and monochrome: who I am, my stack, two projects and how to reach me.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · plain CSS · deployed on Vercel.
 
@@ -9,4 +9,4 @@ npm install
 npm run dev    # http://localhost:3000
 ```
 
-All content lives in `lib/content.ts`. The typing character is `components/Typist.tsx` (SVG + CSS).
+All content lives in `lib/content.ts`.

@@ -2,15 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { CONTACT, COPY, LINKS, PROJECTS, STACK, type Lang } from "@/lib/content";
-import Typist from "./Typist";
-
-function Cmd({ children }: { children: string }) {
-  return (
-    <h2 className="cmd">
-      <span className="g">$</span> {children}
-    </h2>
-  );
-}
 
 export default function Profile() {
   const [lang, setLang] = useState<Lang>("en");
@@ -33,111 +24,76 @@ export default function Profile() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      /* mailto link still works */
+      /* the mailto link still works */
     }
   };
 
   return (
-    <>
-      <div className="grid-bg" aria-hidden />
-      <header className="top wrap">
-        <span className="logo">
-          <span className="g">~</span>/manuel<span className="caret">_</span>
-        </span>
+    <div className="page">
+      <nav className="top">
+        <span className="mark">MR</span>
         <div className="lang" role="group" aria-label="Language">
-          <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>en</button>
-          <button className={lang === "es" ? "on" : ""} onClick={() => setLang("es")}>es</button>
+          <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
+          <button className={lang === "es" ? "on" : ""} onClick={() => setLang("es")}>ES</button>
         </div>
+      </nav>
+
+      <header className="hero">
+        <div className="hero-top">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <span className="pill"><i />{t.status}</span>
+        </div>
+        <h1>Manuel Ramos</h1>
+        <p className="lead">{t.tagline}</p>
       </header>
 
-      <main className="wrap">
-        <section className="hero">
-          <div className="hero-text">
-            <Cmd>whoami</Cmd>
-            <h1>Manuel Ramos<span className="caret">_</span></h1>
-            <p className="kv"><span className="k">role</span>{t.role}</p>
-            <p className="kv"><span className="k">from</span>{t.loc}</p>
-            <p className="kv">
-              <span className="k">status</span>
-              <span className="live"><i />{t.status}</span>
-              <span className="d">· {t.mode}</span>
-            </p>
-            <p className="tagline"># {t.tagline}</p>
-            <div className="btns">
-              <a className="btn main" href={`mailto:${CONTACT.email}`}>email</a>
-              <a className="btn wa" href={`https://wa.me/${CONTACT.phone}`} target="_blank" rel="noreferrer">whatsapp</a>
-              <a className="btn" href={LINKS.linkedin} target="_blank" rel="noreferrer">linkedin</a>
-              <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">github</a>
-            </div>
-          </div>
-          <Typist />
-        </section>
+      <section>
+        <h2 className="label">{t.stack}</h2>
+        <div className="stack">
+          {STACK.map(([i, n]) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={`/stack/${i}.svg`} alt={n} title={n} width={44} height={44} />
+          ))}
+        </div>
+      </section>
 
-        <section>
-          <Cmd>ls stack/</Cmd>
-          <div className="stack">
-            {STACK.map(([i, n]) => (
-              <span key={i} className="chip">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/stack/${i}.svg`} alt="" width={20} height={20} />
-                {n}
-              </span>
-            ))}
-          </div>
-        </section>
+      <section>
+        <h2 className="label">{t.projects}</h2>
+        <div className="projects">
+          {PROJECTS.map((p) => (
+            <article key={p.id} className="proj">
+              <h3>
+                {p.name} <span className="muted">· {p.what[lang]}</span>
+              </h3>
+              <p className="detail">{p.points[lang].join(" · ")}</p>
+              <p className="links">
+                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">{t.demo}</a>}
+                <a href={p.back} target="_blank" rel="noreferrer">{t.back}</a>
+                {p.front && <a href={p.front} target="_blank" rel="noreferrer">{t.front}</a>}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        <section>
-          <Cmd>ls projects/</Cmd>
-          <div className="projects">
-            {PROJECTS.map((p) => (
-              <article key={p.id} className="proj">
-                <div className="proj-head">
-                  <h3><span className="b">{p.name}/</span></h3>
-                  <span className="tag">[ live ]</span>
-                </div>
-                <p className="what">{p.what[lang]}</p>
-                <ul>
-                  {p.points[lang].map((x) => <li key={x}>{x}</li>)}
-                </ul>
-                <p className="d small">{p.tags}</p>
-                <p className="links">
-                  {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">{t.demo} ↗</a>}
-                  <a href={p.back} target="_blank" rel="noreferrer">{t.code} ↗</a>
-                  {p.front && <a href={p.front} target="_blank" rel="noreferrer">{t.front} ↗</a>}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
+      <section>
+        <h2 className="label">{t.contact}</h2>
+        <p className="contact">
+          <a href={`mailto:${CONTACT.email}`}>Email</a>
+          <a href={`https://wa.me/${CONTACT.phone}`} target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+        </p>
+        <p className="email">
+          {CONTACT.email}
+          <button onClick={copy}>{copied ? t.copied : t.copy}</button>
+        </p>
+      </section>
 
-        <section>
-          <Cmd>git push origin main</Cmd>
-          <ol className="pipe">
-            {[0, 2, 4, 6].map((i, k) => (
-              <li key={i} style={{ animationDelay: `${k * 0.6}s` }}>
-                <span className="ok">✓</span> {t.pipeline[i]} <span className="d">{t.pipeline[i + 1]}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="d small"># {t.pipeNote}</p>
-        </section>
-
-        <section>
-          <Cmd>contact</Cmd>
-          <div className="contact">
-            <p className="kv"><span className="k">email</span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              <button className="mini" onClick={copy}>{copied ? `✓ ${t.copied}` : t.copy}</button></p>
-            <p className="kv"><span className="k">whatsapp</span><a href={`https://wa.me/${CONTACT.phone}`} target="_blank" rel="noreferrer">{CONTACT.phoneLabel}</a></p>
-            <p className="kv"><span className="k">linkedin</span><a href={LINKS.linkedin} target="_blank" rel="noreferrer">in/manuel-ramos-26065723b</a></p>
-            <p className="kv"><span className="k">github</span><a href={LINKS.github} target="_blank" rel="noreferrer">manuel20051208</a></p>
-          </div>
-        </section>
-      </main>
-
-      <footer className="wrap foot">
+      <footer className="foot">
         <span>© {new Date().getFullYear()} Manuel Ramos Romero</span>
-        <a href={LINKS.source} target="_blank" rel="noreferrer">{t.built} ↗</a>
+        <a href={LINKS.source} target="_blank" rel="noreferrer">{t.built}</a>
       </footer>
-    </>
+    </div>
   );
 }
