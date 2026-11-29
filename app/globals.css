@@ -267,6 +267,8 @@ h3 { font-size: 38px; font-weight: 800; letter-spacing: -.03em; display: flex; a
   .stats div:nth-child(3) { border-left: 0; }
   .stats div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .project { grid-template-columns: 1fr; padding: 28px; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .stack-item { width: calc(33.33% - 10px); min-width: 90px; }
   .project.flip .project-copy { order: 0; }
   .phone { width: 110px; right: 8px; bottom: -18px; }
   .pipe-row { grid-template-columns: 1fr; gap: 0; }
@@ -275,6 +277,34 @@ h3 { font-size: 38px; font-weight: 800; letter-spacing: -.03em; display: flex; a
   .wire { width: 2px; height: 22px; margin-left: 28px; background-image: linear-gradient(to bottom, var(--fg) 50%, transparent 50%); background-size: 2px 12px; animation-name: flowY; }
   @keyframes flowY { to { background-position: 0 12px; } }
 }
+/* stack icons */
+.ico { display: inline-block; flex: none; border-radius: 4px; }
+.chips .ichip { display: inline-flex; align-items: center; gap: 8px; padding-left: 9px; }
+.stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stack-group { padding: 26px 28px; }
+.stack-group .eyebrow { margin-bottom: 18px; }
+.stack-items { display: flex; flex-wrap: wrap; gap: 14px; }
+.stack-item {
+  display: grid; justify-items: center; gap: 10px; width: calc(33.33% - 10px); padding: 16px 6px 14px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--card-2);
+  font-size: 13px; color: var(--fg-2); text-align: center;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s;
+}
+.stack-item .ico { border-radius: 10px; transition: transform .25s; }
+.stack-item:hover { transform: translateY(-4px); border-color: var(--fg-3); }
+.stack-item:hover .ico { transform: scale(1.08) rotate(-3deg); }
+
+/* contact cards */
+.contact-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 44px; text-align: left; }
+.ccard { flex: 1 1 300px; max-width: 380px; padding: 24px 26px; display: grid; gap: 10px; }
+.ccard small { font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-4); }
+.cval { font-size: 18px; font-weight: 700; letter-spacing: -.01em; word-break: break-all; }
+a.cval:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.cact .btn { font-size: 13.5px; padding: 9px 16px; }
+.btn.wa { background: #25d366; border-color: #25d366; color: #052e16; }
+.btn.wa:hover { background: #4ade80; }
+
 .hero > *, .project > *, .stats > * { min-width: 0; }
 .term-body { overflow-x: auto; }
 
@@ -292,4 +322,11 @@ h3 { font-size: 38px; font-weight: 800; letter-spacing: -.03em; display: flex; a
   h3 { font-size: 30px; flex-wrap: wrap; }
   .stats strong { font-size: 32px; }
   .stats div { padding: 20px; }
+}
+
+/* stack + contact on small screens (after their base rules so they win) */
+@media (max-width: 980px) {
+  .stack-grid { grid-template-columns: 1fr; }
+  .stack-item { width: calc(33.33% - 10px); min-width: 0; }
+  .ccard { max-width: none; }
 }

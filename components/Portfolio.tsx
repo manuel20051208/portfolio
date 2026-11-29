@@ -1,7 +1,55 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
-import { COPY, LINKS, SNIPPETS, TERMINAL_CMD, TERMINAL_ROWS, type Copy, type Lang } from "@/lib/content";
+import { CONTACT, COPY, HERO_STACK, LINKS, SNIPPETS, STACK, TERMINAL_CMD, TERMINAL_ROWS, type Copy, type Lang } from "@/lib/content";
+
+function Icon({ i, size = 18 }: { i: string; size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/stack/${i}.svg`} alt="" width={size} height={size} className="ico" />;
+}
+
+function Contact({ t }: { t: Copy }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard blocked: the mailto link still works */
+    }
+  };
+  return (
+    <div className="contact-cards">
+      <Spot className="ccard">
+        <small className="mono">{t.email}</small>
+        <a className="cval" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <div className="cact">
+          <a className="btn primary" href={`mailto:${CONTACT.email}`}>Email ↗</a>
+          <button className="btn" onClick={copy}>{copied ? `✓ ${t.copied}` : t.copy}</button>
+        </div>
+      </Spot>
+      {CONTACT.phone && (
+        <Spot className="ccard">
+          <small className="mono">{t.call}</small>
+          <a className="cval" href={`tel:+${CONTACT.phone}`}>{CONTACT.phoneLabel}</a>
+          <div className="cact">
+            <a className="btn primary wa" href={`https://wa.me/${CONTACT.phone}`} target="_blank" rel="noreferrer">{t.whatsapp} ↗</a>
+            <a className="btn" href={`tel:+${CONTACT.phone}`}>{t.call}</a>
+          </div>
+        </Spot>
+      )}
+      <Spot className="ccard">
+        <small className="mono">Social</small>
+        <span className="cval">LinkedIn · GitHub</span>
+        <div className="cact">
+          <a className="btn" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </Spot>
+    </div>
+  );
+}
 import { highlight } from "@/lib/highlight";
 
 function useReducedMotion() {
@@ -272,8 +320,8 @@ export default function Portfolio() {
               <span className="muted">{t.lead2}</span>
             </p>
             <div className="chips mono">
-              {["Java 25", "Spring Boot 4", "PostgreSQL 16", "Docker", "AWS EC2", "Next.js"].map((c) => (
-                <span key={c}>{c}</span>
+              {HERO_STACK.map((c) => (
+                <span key={c.n} className="ichip"><Icon i={c.i} />{c.n}</span>
               ))}
             </div>
             <div className="ctas">
@@ -347,6 +395,28 @@ export default function Portfolio() {
           </div>
         </section>
 
+        <section id="stack" className="wrap section">
+          <header className="sec-head">
+            <h2>{t.stackTitle}</h2>
+            <p>{t.stackSub}</p>
+          </header>
+          <div className="stack-grid">
+            {STACK.map((g) => (
+              <Spot key={g.g} className="stack-group">
+                <p className="eyebrow mono">{t.groups[g.g]}</p>
+                <div className="stack-items">
+                  {g.items.map(([i, n]) => (
+                    <div key={i} className="stack-item">
+                      <Icon i={i} size={44} />
+                      <span>{n}</span>
+                    </div>
+                  ))}
+                </div>
+              </Spot>
+            ))}
+          </div>
+        </section>
+
         <section id="ship" className="wrap section">
           <header className="sec-head">
             <h2>{t.shipTitle}</h2>
@@ -371,10 +441,7 @@ export default function Portfolio() {
         <section id="contact" className="wrap contact">
           <h2>{t.contactTitle}</h2>
           <p>{t.contactSub}</p>
-          <div className="ctas center">
-            <a className="btn primary big" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a className="btn big" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
+          <Contact t={t} />
         </section>
       </main>
 

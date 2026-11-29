@@ -13,8 +13,38 @@ export const LINKS = {
   source: "https://github.com/manuel20051208/portfolio",
 };
 
+// phone: digits with country code, e.g. "573001234567". Empty string hides phone and WhatsApp.
+export const CONTACT = {
+  email: "manuelramos09544@gmail.com",
+  phone: "",
+  phoneLabel: "",
+};
+
+export const HERO_STACK = [
+  { i: "java", n: "Java 25" },
+  { i: "spring", n: "Spring Boot 4" },
+  { i: "postgres", n: "PostgreSQL 16" },
+  { i: "docker", n: "Docker" },
+  { i: "aws", n: "AWS EC2" },
+  { i: "nextjs", n: "Next.js" },
+];
+
+export const STACK = [
+  { g: "backend", items: [["java", "Java"], ["spring", "Spring Boot"], ["hibernate", "JPA / Hibernate"], ["postgres", "PostgreSQL"], ["maven", "Maven"]] },
+  { g: "devops", items: [["docker", "Docker"], ["aws", "AWS EC2"], ["githubactions", "GitHub Actions"], ["nginx", "Nginx"], ["linux", "Linux"], ["git", "Git"]] },
+  { g: "frontend", items: [["nextjs", "Next.js"], ["react", "React"], ["ts", "TypeScript"], ["tailwind", "Tailwind"], ["vercel", "Vercel"]] },
+] as const;
+
 const en = {
   nav: { work: "Work", ship: "How I ship", code: "Code", contact: "Contact" },
+  stackTitle: "Stack",
+  stackSub: "What my projects are actually built with.",
+  groups: { backend: "Backend & Data", devops: "DevOps & Cloud", frontend: "Frontend" } as Record<string, string>,
+  email: "Email",
+  copy: "Copy",
+  copied: "Copied",
+  call: "Phone",
+  whatsapp: "WhatsApp",
   open: "Open to work",
   eyebrow: "Java backend developer · Barranquilla, CO",
   lead1: "I build secure, tested Java APIs",
@@ -72,13 +102,21 @@ const en = {
   learnTitle: "Currently learning",
   learn: ["Advanced SQL", "NoSQL", "Virtual threads", "English B1+ → B2"],
   contactTitle: "Let's build something that ships.",
-  contactSub: "Open to backend roles, remote or hybrid. The fastest way to reach me is LinkedIn.",
+  contactSub: "Open to backend roles, remote or hybrid. Write me, I answer fast.",
   footer: "Built with Next.js and deployed on Vercel.",
   sourceLink: "Source",
 };
 
 const es: typeof en = {
   nav: { work: "Proyectos", ship: "Cómo despliego", code: "Código", contact: "Contacto" },
+  stackTitle: "Stack",
+  stackSub: "Con lo que de verdad están hechos mis proyectos.",
+  groups: { backend: "Backend y datos", devops: "DevOps y nube", frontend: "Frontend" },
+  email: "Correo",
+  copy: "Copiar",
+  copied: "Copiado",
+  call: "Teléfono",
+  whatsapp: "WhatsApp",
   open: "Disponible",
   eyebrow: "Desarrollador backend Java · Barranquilla, CO",
   lead1: "Construyo APIs en Java seguras y probadas",
@@ -136,7 +174,7 @@ const es: typeof en = {
   learnTitle: "Aprendiendo ahora",
   learn: ["SQL avanzado", "NoSQL", "Virtual threads", "Inglés B1+ → B2"],
   contactTitle: "Construyamos algo que llegue a producción.",
-  contactSub: "Busco roles backend, remoto o híbrido. La forma más rápida de contactarme es LinkedIn.",
+  contactSub: "Busco roles backend, remoto o híbrido. Escríbeme, respondo rápido.",
   footer: "Hecho con Next.js y desplegado en Vercel.",
   sourceLink: "Código",
 };
